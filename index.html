@@ -7,7 +7,7 @@
 <meta name="description" content="CV of Timmy Klamvik in Gothenburg, Sweden: IT support, SQL, data analysis and communication. Query it with SQL, or read it straight through.">
 <meta name="author" content="Timmy Klamvik">
 <meta name="google-site-verification" content="XEz9BhwLwcgvkSfqmbpWnb-LvyGz2Tut8J3-NViiph4" />
-<meta name="theme-color" content="#2c060c">
+<meta name="theme-color" content="#ece0c6">
 <link rel="canonical" href="https://timmyklamvik.github.io/">
 <link rel="icon" href="favicon.ico">
 <meta property="og:type" content="profile">
@@ -61,38 +61,24 @@
 <a class="skip" href="#cv">Skip to the full CV</a>
 
 <header class="top">
-  <a class="mark" href="#top">Timmy Klamvik</a>
-  <nav aria-label="Main">
-    <a href="#cv">Read the CV</a>
-    <a href="#projects">Projects</a>
-    <a href="#contact">Contact</a>
-  </nav>
+  <nav aria-label="Main"><a href="#cv">Full CV</a></nav>
+  <a href="#contact" data-run="contact">Contact</a>
 </header>
 
 <main id="top">
 <section class="hero" aria-labelledby="name">
-  <div class="portrait">
-    <svg class="geometry" viewBox="0 0 800 800" aria-hidden="true">
-      <g fill="none" stroke="currentColor">
-        <circle pathLength="1" cx="400" cy="400" r="182"/><circle pathLength="1" cx="400" cy="400" r="190"/>
-        <circle pathLength="1" cx="400" cy="400" r="330"/><circle pathLength="1" cx="400" cy="400" r="338"/>
-        <rect pathLength="1" x="126" y="166" width="548" height="548"/>
-        <path pathLength="1" d="M400 20V780M20 400H780M126 166L674 714M674 166L126 714M400 70L674 714M400 70L126 714M126 303H674M263 166V714M537 166V714"/>
-        <circle pathLength="1" cx="400" cy="440" r="274"/>
-        <path pathLength="1" d="M126 714A548 548 0 0 1 674 166M674 714A548 548 0 0 0 126 166"/>
-        <path pathLength="1" d="M126 734H674M126 726V742M263 728V740M400 726V742M537 728V740M674 726V742"/>
-      </g>
-    </svg>
-    <img src="assets/images/profile.webp" width="640" height="640" alt="Portrait of Timmy Klamvik">
-  </div>
-
-  <div class="intro">
-    <h1 id="name">Timmy Klamvik</h1>
-    <p class="lead">IT, data and communication, based in Gothenburg.</p>
+  <div class="who">
+    <div>
+      <h1 id="name">Timmy Klamvik</h1>
+      <p class="lead">IT, data and communication, based in Gothenburg.</p>
+    </div>
+    <div class="portrait">
+      <img src="assets/images/profile.webp" width="640" height="640" alt="Portrait of Timmy Klamvik">
+      <svg class="geometry" viewBox="0 0 126 126" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width=".7"><circle cx="63" cy="63" r="56"/><path d="M13 20H113V120H13Z"/></g></svg>
+    </div>
   </div>
 
   <div class="game">
-    <button class="cryptex" id="cryptex" type="button" aria-label="Turn the cryptex to open a table you have not seen yet"></button>
     <form class="console" id="console">
       <label for="sql">Type SQL, or just press Run</label>
       <div class="line">
@@ -104,16 +90,13 @@
       </div>
     </form>
     <div class="tables" id="tables" role="group" aria-label="Open a table"></div>
-    <p class="found"><span id="found"></span> <button type="button" id="pause">Pause the hints</button></p>
   </div>
 </section>
 
 <section class="result" id="result" aria-label="Query result">
-  <div class="sheet">
-    <div class="ran"><code id="ran"></code><span id="count" role="status"></span><button type="button" id="view" hidden></button></div>
-    <div id="output"></div>
-    <button type="button" class="next" id="next"></button>
-  </div>
+  <div class="ran"><code id="ran"></code><span id="count" role="status"></span><button type="button" class="quiet" id="view" hidden></button></div>
+  <div id="output"></div>
+  <button type="button" class="next" id="next"></button>
 </section>
 
 <!--
@@ -122,10 +105,8 @@
   [data-col] a column, so an edit here changes both the page and the database.
   data-value overrides the text of an element; data-type="int" makes a number.
 -->
-<div class="cv" id="cv">
-  <div class="cv-head">
-    <h2>The whole CV, no SQL needed</h2>
-  </div>
+<details class="cv" id="cv" open>
+  <summary>The full CV, no SQL needed</summary>
 
   <section data-table="about" id="about">
     <h3>About</h3>
@@ -325,12 +306,12 @@
       <article data-row><h4 data-col="channel">GitHub</h4><a data-col="address" href="https://github.com/TimmyKlamvik">TimmyKlamvik</a></article>
     </div>
   </section>
-</div>
+</details>
+<script>document.getElementById('cv').open = location.hash === '#cv'</script>
 </main>
 
 <footer>
-  <p>Timmy Klamvik, Gothenburg. The queries run on a real SQLite database inside your browser.</p>
-  <a href="#top">Back to the cryptex</a>
+  <p>Queries run on real SQLite in your browser. <button type="button" class="quiet" id="pause">Pause the typing</button></p>
 </footer>
 
 <script src="assets/vendor/sqljs/sql-wasm-browser.js" defer></script>

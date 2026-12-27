@@ -3,9 +3,8 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const input = $('sql'), hint = $('hint'), output = $('output'), cryptex = $('cryptex');
+  const input = $('sql'), hint = $('hint'), output = $('output');
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const RINGS = 10;
 
   /* ---- Read the CV into tables ---- */
 
@@ -47,28 +46,7 @@
   }
   const ready = open();
 
-  /* ---- The cryptex ---- */
-
-  const LETTERS = ' ABCDEFGHIJKLMNOPQRSTUVWXYZ';
-  const glyph = c => c === ' ' ? '\u2736' : c;
-  const strip = ('Z' + LETTERS + ' ').split('').map(c => `<b>${glyph(c)}</b>`).join('');
-  cryptex.innerHTML = '<span class="cap"></span>' +
-    `<span class="ring"><span class="strip">${strip}</span></span>`.repeat(RINGS) +
-    '<span class="cap"></span>';
-  const strips = [...cryptex.querySelectorAll('.strip')];
-  strips.forEach((s, i) => { s.style.transitionDelay = i * 45 + 'ms'; });
-
-  function spin(word) {
-    const left = Math.max(0, Math.floor((RINGS - word.length) / 2));
-    const padded = (' '.repeat(left) + word.toUpperCase()).padEnd(RINGS).slice(0, RINGS);
-    strips.forEach((s, i) => {
-      const n = Math.max(0, LETTERS.indexOf(padded[i]));
-      s.style.setProperty('--n', n);
-      s.parentNode.classList.toggle('blank', n === 0);
-    });
-  }
-
-  /* ---- Table buttons and progress ---- */
+  /* ---- Table buttons and the way onward ---- */
 
   const seen = new Set();
   const buttons = {};
@@ -81,49 +59,50 @@
     buttons[name] = b;
   }
 
-  function markSeen(found) {
-    found.forEach(name => {
-      seen.add(name);
-      buttons[name].classList.add('seen');
-      buttons[name].setAttribute('aria-label', `${name}, opened`);
-    });
-    next.textContent = unseen() ? `Next: ${unseen()}` : 'Get in touch';
-    $('found').textContent = seen.size === names.length
-      ? 'Every table opened. You know me now, so say hello!'
-      : `${seen.size} of ${names.length} tables opened.`;
+  const unseen = () => names.find(n => !seen.has(n));
+
+  function markOpen(used) {
+    used.forEach(name => seen.add(name));
+    names.forEach(name => buttons[name].toggleAttribute('aria-current', used.includes(name)));
+    $('next').textContent = unseen() ? `Next: ${unseen()} (${seen.size} of ${names.length} seen)` : 'You have seen it all. Get in touch';
   }
 
-  const unseen = () => names.find(n => !seen.has(n));
-  const turn = () => run(`SELECT * FROM ${unseen() || names[Math.floor(Math.random() * names.length)]}`);
-  cryptex.addEventListener('click', turn);
-
   // On a phone the answer fills the screen, so the way onward sits below it.
-  const next = $('next');
-  next.addEventListener('click', () => unseen() ? turn() : $('contact').scrollIntoView());
+  $('next').addEventListener('click', () => run(`SELECT * FROM ${unseen() || 'contact'}`));
+
+  document.querySelectorAll('[data-run]').forEach(a => a.addEventListener('click', e => {
+    e.preventDefault();
+    run(`SELECT * FROM ${a.dataset.run}`);
+  }));
+
+  /* ---- The full CV ---- */
+
+  const cv = $('cv');
+  document.querySelectorAll('a[href="#cv"]').forEach(a => a.addEventListener('click', () => { cv.open = true; }));
+  addEventListener('beforeprint', () => { cv.open = true; });
 
   /* ---- Cycling suggestions ---- */
 
   const suggestions = [
-    ['SELECT * FROM experience', 'experience'],
-    ['SELECT * FROM skills', 'skills'],
-    ["SELECT * FROM skills WHERE area = 'Data'", 'skills'],
-    ['SELECT * FROM projects', 'projects'],
-    ['SELECT * FROM education', 'education'],
-    ['SELECT title, company FROM experience', 'experience'],
-    ['SELECT * FROM certs', 'certs'],
-    ['SELECT * FROM papers', 'papers'],
-    ["SELECT * FROM visuals WHERE kind = 'data'", 'visuals'],
-    ['SELECT * FROM contact', 'contact']
+    'SELECT * FROM experience',
+    'SELECT * FROM skills',
+    "SELECT * FROM skills WHERE area = 'Data'",
+    'SELECT * FROM projects',
+    'SELECT * FROM education',
+    'SELECT title, company FROM experience',
+    'SELECT * FROM certs',
+    'SELECT * FROM papers',
+    "SELECT * FROM visuals WHERE kind = 'data'",
+    'SELECT * FROM contact'
   ];
   let at = 0, current = suggestions[0], paused = false, timer;
 
   // Long suggestions are skipped where the field is too narrow to show them whole.
-  const fits = text => text.length * 9.7 < input.clientWidth - 18;
+  const fits = text => text.length * 9.3 < input.clientWidth - 18;
 
-  function show([text, table]) {
+  function show(text) {
     clearTimeout(timer);
-    current = [text, table];
-    spin(table);
+    current = text;
     if (calm) { hint.textContent = text; timer = setTimeout(cycle, 7000); return; }
     let n = 0;
     const type = () => {
@@ -140,15 +119,15 @@
     if (input.value || document.hidden) { timer = setTimeout(cycle, 1500); return; }
     for (let i = 0; i < suggestions.length; i++) {
       at = (at + 1) % suggestions.length;
-      if (fits(suggestions[at][0])) break;
+      if (fits(suggestions[at])) break;
     }
     show(suggestions[at]);
   }
 
   $('pause').addEventListener('click', e => {
     paused = !paused;
-    e.target.textContent = paused ? 'Resume the hints' : 'Pause the hints';
-    if (paused) { clearTimeout(timer); hint.textContent = current[0]; } else cycle();
+    e.target.textContent = paused ? 'Resume the typing' : 'Pause the typing';
+    if (paused) { clearTimeout(timer); hint.textContent = current; } else cycle();
   });
 
   /* ---- Running a query ---- */
@@ -200,7 +179,7 @@
     try {
       const sets = db.exec(sql);
       const used = tablesIn(sql);
-      if (used.length) { markSeen(used); spin(used[0]); }
+      if (used.length) markOpen(used);
       const last = sets[sets.length - 1];
       if (last) render(last, used);
       else message('The query ran, but no rows match it.', used[0] && `SELECT * FROM ${used[0]}`);
@@ -219,8 +198,7 @@
     const { columns, records } = tables[name];
     $('ran').textContent = `SELECT * FROM ${name}`;
     $('count').textContent = countRows(records.length);
-    markSeen([name]);
-    spin(name);
+    markOpen([name]);
     render({ columns, values: records.map(r => columns.map(c => r[c] ?? null)) }, [name]);
     if (scroll) reveal();
   }
@@ -314,7 +292,7 @@
   const toggleHint = () => { hint.hidden = !!input.value; };
   $('console').addEventListener('submit', e => {
     e.preventDefault();
-    const text = input.value.trim() || current[0];
+    const text = input.value.trim() || current;
     input.value = '';
     toggleHint();
     input.blur();
@@ -324,7 +302,7 @@
 
   /* ---- Open on the introduction ---- */
 
-  hint.textContent = current[0];
+  hint.textContent = current;
   run('SELECT * FROM about', { scroll: false }).then(() => {
     clearTimeout(timer);
     timer = setTimeout(() => show(suggestions[0]), 1200);

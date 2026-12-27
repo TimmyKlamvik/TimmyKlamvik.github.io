@@ -7,33 +7,35 @@ The repository is public, so keep private details out of this file.
 
 ## The idea
 
-A CV that recruiters explore by running SQL, styled after The Da Vinci Code: a brass
-cryptex, wine red, parchment and Vitruvian geometry. It is a theme, not a riddle. Nobody
-should ever be stuck, so every table is one tap away and the whole CV is on the page as text.
+A CV that recruiters explore by running SQL. Old parchment and ink, with a sleek modern layout
+and one small nod to Leonardo: the circle and square around the portrait. It is a theme, not a
+riddle. Nobody should ever be stuck, so every table is one tap away and the full CV is on the
+page as text.
 
 ## Where we are
 
-Round 2 is built and waiting for review, in the same pull request as round 1.
+Round 3 is built and waiting for review, in the same pull request as round 1.
 
-- Round 1: the query box (real SQLite, read-only), cycling suggestions, the cryptex, plain
-  explanations for mistakes, the full CV as normal HTML, `sitemap.xml` and `robots.txt`.
+- Round 1: the query box (real SQLite, read-only), cycling suggestions, plain explanations
+  for mistakes, the full CV as normal HTML, `sitemap.xml` and `robots.txt`.
 - Round 2: all content now follows the April 2026 CV, translated to English. Skills are a plain
   list. New `projects` table for apps. A "Next" button under each answer, so a phone visitor can
-  tap through everything. Simpler shapes, and a timeline that draws itself on scroll.
+  tap through everything.
+- Round 3: parchment and ink restyle. The cryptex and the red and gold are gone, and the full
+  CV folds away under the answer to keep the page short.
 
 ## How it works
 
 | File | What it does |
 | --- | --- |
 | `index.html` | The page and **all CV content**. Edit content here only. |
-| `assets/js/codex.js` | Reads the CV into SQLite, runs queries, draws results, turns the cryptex. |
+| `assets/js/codex.js` | Reads the CV into SQLite, runs queries, draws results. |
 | `assets/css/codex.css` | All styling. |
 | `assets/vendor/sqljs/` | sql.js 1.17.0. |
-| `assets/fonts/` | IM Fell English, EB Garamond, Courier Prime. |
+| `assets/fonts/` | IM Fell English, Instrument Sans, Geist Mono. |
 
 There is no build step. In `index.html`, `data-table` marks a table, `data-row` a row and
-`data-col` a column. Add a row to the HTML and it can be queried. A new table name can be
-at most 10 letters, because the cryptex has 10 rings. The hints are the `suggestions` list
+`data-col` a column. Add a row to the HTML and it can be queried. The hints are the `suggestions` list
 in `codex.js`.
 
 To run it locally: `python3 -m http.server`, then open `http://localhost:8000`.
@@ -43,6 +45,8 @@ Opening the file directly will not load the database.
 
 - The Google verification tag and Analytics tag must survive any redesign.
 - Raw CV and letter files stay out of the repository unless Timmy says otherwise.
+- No cryptex, and no red and gold. The page should never feel busy.
+- Family details stay off the page.
 - Skills are never ranked or scored.
 - The site stays broad: data, IT and communication. Gothenburg first, open to work elsewhere.
 - Phones come first. Check every change at 360 px wide.

@@ -1,527 +1,342 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <title>Timmy Klamvik Professional Portfolio and CV</title>
-    <!-- Meta -->
-    <meta charset="utf-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Portfolio and CV for Timmy Klamvik. Data Analyst, Communications expert, and intercultural trainer">
-    <meta name="author" content="Timmy Klamvik">    
-    <meta name="google-site-verification" content="XEz9BhwLwcgvkSfqmbpWnb-LvyGz2Tut8J3-NViiph4" />
-    <link rel="shortcut icon" href="favicon.ico">  
-    
-    <link href='https://fonts.googleapis.com/css?family=Lato:300,400,300italic,400italic' rel='stylesheet' type='text/css'>
-    <link href='https://fonts.googleapis.com/css?family=Montserrat:400,700' rel='stylesheet' type='text/css'> 
-    
-    <!-- FontAwesome JS -->
-    <script defer src="assets/fontawesome/js/all.js"></script>
-    
-    <!-- Global CSS -->
-    <link rel="stylesheet" href="assets/plugins/bootstrap/css/bootstrap.min.css">   
-    
-    <!-- github calendar css -->
-    <link rel="stylesheet" href="assets/plugins/github-calendar/dist/github-calendar.css">
-    <!-- github activity css -->    
-    <link rel="stylesheet" href="//cdnjs.cloudflare.com/ajax/libs/octicons/2.0.2/octicons.min.css">
-    <link rel="stylesheet" href="assets/plugins/github-activity/github-activity-0.1.5.min.css">
-    
-    <!-- Theme CSS -->  
-    <link id="theme-style" rel="stylesheet" href="assets/css/styles.css">
+<meta charset="utf-8">
+<title>Timmy Klamvik | Data Analyst, Communicator and Writer | CV</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="CV and portfolio of Timmy Klamvik, a data analyst, communicator and writer in Gothenburg, Sweden. Query it with SQL, or read it straight through.">
+<meta name="author" content="Timmy Klamvik">
+<meta name="google-site-verification" content="XEz9BhwLwcgvkSfqmbpWnb-LvyGz2Tut8J3-NViiph4" />
+<meta name="theme-color" content="#2c060c">
+<link rel="canonical" href="https://timmyklamvik.github.io/">
+<link rel="icon" href="favicon.ico">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Timmy Klamvik: a CV you can query">
+<meta property="og:description" content="Data analyst, communicator and writer in Gothenburg, Sweden. Try SELECT * FROM skills.">
+<meta property="og:url" content="https://timmyklamvik.github.io/">
+<meta property="og:image" content="https://timmyklamvik.github.io/assets/images/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="assets/fonts/im-fell-english-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/codex.css">
+<script>document.documentElement.classList.add('js')</script>
 
-    <!-- Global site tag (gtag.js) - Google Analytics -->
+<!-- Google Analytics -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HQRWV306HP"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
-
   gtag('config', 'G-HQRWV306HP');
 </script>
 
-
-<!-- Schema Markup -->
 <script type="application/ld+json">
-    {
-      "@context": "http://schema.org",
-      "@type": "Person",
-      "name": "Timmy Klamvik",
-      "url": "https://timmyklamvik.github.io",
-      "image": "assets/images/profile.png",
-      "jobTitle": ["Data Analyst", "Communicator", "Intercultural Trainer"],
-      "worksFor": {
-        "@type": "Organization",
-        "name": "Self-Employed"
-      },
-      "alumniOf": [
-        {
-          "@type": "EducationalOrganization",
-          "name": "Gothenburg University",
-          "sameAs": "https://www.gu.se/en"
-        },
-        {
-          "@type": "EducationalOrganization",
-          "name": "University at Albany",
-          "sameAs": "https://www.albany.edu/"
-        }
-      ],
-      "address": {
-        "@type": "PostalAddress",
-        "addressLocality": "Gothenburg",
-        "addressCountry": "Sweden"
-      },
-      "email": "timmy.klamvik@gmail.com",
-      "sameAs": [
-        "https://twitter.com/TKlamvik",
-        "https://www.linkedin.com/in/timmy-klamvik-b71102193/",
-        "https://drive.google.com/drive/folders/1hM6nusGQjAzzZn2t7XAHnZ9YHvB50CpA?usp=sharing"
-      ],
-      "knowsLanguage": ["Swedish", "English"],
-      "hasCredential": [
-        {
-          "@type": "EducationalOccupationalCredential",
-          "credentialCategory": "MSc in Communication",
-          "educationalLevel": "Master's Degree"
-        },
-        {
-          "@type": "EducationalOccupationalCredential",
-          "credentialCategory": "BA in English Linguistics",
-          "educationalLevel": "Bachelor's Degree"
-        }
-      ]
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  "mainEntity": {
+    "@type": "Person",
+    "name": "Timmy Klamvik",
+    "url": "https://timmyklamvik.github.io/",
+    "image": "https://timmyklamvik.github.io/assets/images/profile.png",
+    "jobTitle": ["Data Analyst", "Communicator", "Intercultural Trainer"],
+    "address": {"@type": "PostalAddress", "addressLocality": "Gothenburg", "addressCountry": "SE"},
+    "alumniOf": [
+      {"@type": "CollegeOrUniversity", "name": "University of Gothenburg", "sameAs": "https://www.gu.se/en"},
+      {"@type": "CollegeOrUniversity", "name": "University at Albany", "sameAs": "https://www.albany.edu/"}
+    ],
+    "knowsLanguage": ["sv", "en"],
+    "knowsAbout": ["Data analysis", "SQL", "Stata", "R", "Tableau", "Power BI", "Intercultural communication"],
+    "sameAs": [
+      "https://www.linkedin.com/in/timmy-klamvik-b71102193/",
+      "https://twitter.com/TKlamvik",
+      "https://github.com/TimmyKlamvik",
+      "https://www.amazon.com/stores/T.J.J.-Klamvik/author/B0BLLT3LK3"
+    ]
+  }
+}
 </script>
-    
-
-</head> 
-
+</head>
 <body>
-    <!-- ******HEADER****** --> 
-    <header class="header">
-        <div class="container clearfix">                       
-            <img class="profile-image img-fluid float-left" src="assets/images/profile.png" alt="Timmy Klamvik" width="200"/>
-            <div class="profile-content float-left">
-                <h1 class="name">Timmy Klamvik</h1>
-                <h2 class="desc">Data Analyst | Interpersonal, Intercultural and Digital Communicator | English and Intercultural Writer</h2>   
-                <ul class="social list-inline">
-                    <li class="list-inline-item"><a href="https://twitter.com/TKlamvik" target="blank_" aria-label="Twitter"><i class="fab fa-twitter"></i></a></li>                   
-                    <li class="list-inline-item"><a href="https://drive.google.com/drive/folders/1hM6nusGQjAzzZn2t7XAHnZ9YHvB50CpA?usp=sharing" target="blank_" aria-label="Google Drive"><i class="fab fa-google"></i></a></li>
-                    <li class="list-inline-item"><a href="https://www.linkedin.com/in/timmy-klamvik-b71102193/" target="blank_" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a></li>
-                </ul> 
-            </div><!--//profile-->
-        </div><!--//container-->
-    </header><!--//header-->
-    
-    <div class="container sections-wrapper">
-        <div class="row">
-            <div class="primary col-lg-8 col-12">
-                <section class="about section">
-                    <div class="section-inner">
-                        <h2 class="heading">About Me</h2>
-                        <div class="content">
-                            <p>
-                                Hi, my name is Timmy Klamvik. I consider myself a Data Analyst, Communicator, and a Writer at heart. I am currently situated in Gothenburg, Sweden, but I am available for remote work in and relocation to any time zone.
-                            </p>
-                            <p>
-                                I have recently finished my Msc in Communication at the University of Gothenburg, and I am now looking for opportunities wherever they may be. Prior to starting my master's degree I have:
-                            </p>
-                            <ul>
-                                <li>Completed a bachelors degree in English Linguistics</li>
-                                <li>Taken supplementary courses in sociology, psychology and statistics</li>
-                                <li>Studied at the University at Albany during an exchange year (3.77 GPA)</li>
-                            </ul>
-                            <p>
-                                If you are here as a recruiter, please feel free to explore the sections below depending on in what capacity you are interested in me.
-                            </p>
-                        </div>
-                                <button type="button" class="collapsible">Data Analyst</button>
-                                    <div class="collapsible-content">
-                                        <object data=" type=""></object>
-                                        <p></p>
-                                            <p>
-                                                My passion is to communicate data to inspire positive, unbiased, and accurate change. I do this through visualizations, and effective communication. After all, a data analyst is as much a story teller as a numbers person.
-                                            <p>
-                                                To that end, when it comes to my role as a data analyst: I rely heavily on my background in digital design, and my knowledge of statistics to create effective and accurate visuals that are easy to understand and absorb. 
-                                                Furthermore, during my academic studies, while I have a background in linguistics and communication, I have always been drawn to quantitative science, and several academic reports written during my studies can be seen below.
-                                            </p>
-                        
-                                            <p>
-                                                Specialties:
-                                            </p>
-                                            <ul>
-                                                <li>Cleaning data to industry standards</li>
-                                                <li>Descriptive Statistics</li>
-                                                <li>Running different multivariate regression models in Stata</li>
-                                                <li>R programming. Skills include: Rstudio, Rmarkdown, installing packages and running packages, creating visualizations using ggplot2, converting and measuring large amounts of data</li>
-                                                <li>SQL query languages. Including sorting and filtering, and converting data types</li>
-                                                <li>Presenting data to a wide range of different expertise levels</li>
-                                                <li>Basic knowledge of Python as a tool to handle data and create visualizations</li>
-                                                <li>Can work with big data sets to create effective visuals in both Tableau and PowerBI. Including dashboards.</li>
-                                                <li>Proficient in 2D and 3D design tools such as: Blender, Photoshop, and Canva</li>
-                                            </ul>
-                                            <p>
-                                                Find all my <a href="#certifications">certifications</a> here!
-                                            </p>
-                                            <a class="btn btn-cta-primary" href="graphics/data.html" target="_blank"><i class="fas fa-table"></i>See Portfolio</a>
-                                    </div>
-                                <p>
+<a class="skip" href="#cv">Skip to the full CV</a>
 
-                                </p>
-                                <button type="button" class="collapsible">Communications Expert</button>
-                                    <div class="collapsible-content">
-                                        <p></p>
-                                        <p>
-                                            I consider myself an expert communicator in terms of organizational structure, knowledge management, stakeholder management and intercultural management. Thus, my specialty is international organizations that deal with complex cultural structures that are in need of a communicator that can work on solving cultural miscommunication, identify gaps in understanding regarding the existing knowledge within the organization, and provide content that can be absorbed all over the globe.
-                                        </p>
-                                        <p>
-                                            My academic background regarding intercultural and interpersonal factors is extensive. Indeed, I started my education examining sociolinguistics, and have since then moved on to sociology and communication. However, as a result of my interest in data and technology, I have pursued a specific focus on digital media. As a result, I have experience in keeping content schedules, measuring analytics in order to find weaknesses in the current digital strategy, tracking and measuring KPIs, SEO/SEM content production and many more skills.
-                                        </p>
-                                        <p>
-                                            Specialties include, but are not limited to:
-                                        </p>
-                                        <ul>
-                                            <li>Knowledge in using, and applying cross-cultural frameworks (Hofstede, Trompenaars, TOPOI), when appropriate.</li>
-                                            <li>Intercultural consulting</li>
-                                            <li>Stakeholder Management</li>
-                                            <li>Digital Content Strategy</li>
-                                            <li>Strategic Communication Plan creation</li>
-                                            <li>Front-end website maintenance (HTML5, CSS3, JS)</li>
-                                            <li>Knowledge management</li>
-                                            <li>Identifying, and understanding organizational culture</li>
-                                            <li>2D and 3D design tools to communicate information. These include: Blender, Photoshop, Tableau, PowerBI and Canva</li>
-                                            <li>Critical writing and content production</li>
-                                        </ul>
-                                        <p>
-                                            Find all my <a href="#certifications">certifications</a> here!
-                                        </p>
-                                        <a class="btn btn-cta-primary" href="graphics/data.html" target="_blank"><i class="fas fa-user"></i>See Portfolio</a>
-                                    </div>
-                                    <p>
-                                    
-                                    </p>
-                                <button type="button" class="collapsible">Intercultural and English Writer</button>
-                                    <div class="collapsible-content">
-                                        <p></p>
-                                        <p>
-                                            I started my academic career in English linguistics, and I have since continued my education primarily in English. As a result of my academic background in the humanities, and sociology which are fields that heavily depend on rhetoric and functional, effective writing, I have developed my writing, and keep developing my writing, to be the best it possibly could be.
-                                        </p>
-                                        <p>
-                                            Writing is a passion for me, not only professionally, but also in my free time. Indeed, as a result of my interest in writing I have written fiction books that I am currently in the process of publishing. Moreover, I also produce content for TTRPG games in my free time as I believe in both the power of improvisation and creative story telling.
-                                        </p>
-                                        <p>
-                                            My specialties include, but are not limited to:
-                                        </p>
-                                        <ul>
-                                            <li>Academic Writing (APA citations, logical flow, and academic conventions)</li>
-                                            <li>Report writing and content production</li>
-                                            <li>Trained and educated in professional communication</li>
-                                            <li>BA in English Linguistics</li>
-                                            <li>Publishes and writes fiction books</li>
-                                        </ul>
-                                        <a class="btn btn-cta-primary" href="https://www.amazon.com/stores/T.J.J.-Klamvik/author/B0BLLT3LK3" target="_blank"><i class="fas fa-pen"></i>See Published Fiction</a>
-                                    </div>
+<header class="top">
+  <a class="mark" href="#top">Timmy Klamvik</a>
+  <nav aria-label="Main">
+    <a href="#cv">Read the CV</a>
+    <a href="assets/downloads/TimmyKlamvikCV.pdf" download>Download PDF</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-                                    <p>
-                                    
-                                    </p>
-                                    <button type="button" class="collapsible">Graphic Designer</button>
-                                    <div class="collapsible-content">
-                                        <p></p>
-                                        <p>
-                                            Beyond writing, my passion extends into the visual domain. My understanding of improvisation and creative storytelling has fueled my competence in visual design. Translating complex ideas into visually compelling narratives, I leverage tools and techniques to craft designs that resonate and engage.
-                                            </p>
-                                            <p>
-                                            Key areas of my expertise in visual design include:
-                                            </p>
-                                            <ul>
-                                                <li>Leveraging state of the art AI techniques to create compelling visuals</li>
-                                                <li>Photobashing and image editing in Photoshop.</li>
-                                                <li>Front-end website aesthetics and usability, working with HTML5, CSS3, and JS.</li>
-                                                <li>Creating visually compelling reports using, for example, Canva.</li>
-                                                <li>Ensuring consistency in brand messaging both in content and design.</li>
-                                                <li>Critical visual content production that aligns with organizational goals.</li>
-                                            </ul>
+<main id="top">
+<section class="hero" aria-labelledby="name">
+  <div class="portrait">
+    <svg class="geometry" viewBox="0 0 800 800" aria-hidden="true">
+      <g fill="none" stroke="currentColor">
+        <circle cx="400" cy="400" r="182"/><circle cx="400" cy="400" r="190"/>
+        <circle cx="400" cy="400" r="330"/><circle cx="400" cy="400" r="338"/>
+        <rect x="126" y="166" width="548" height="548"/>
+        <path d="M400 20V780M20 400H780M126 166L674 714M674 166L126 714M400 70L674 714M400 70L126 714M126 303H674M263 166V714M537 166V714"/>
+        <circle cx="400" cy="440" r="274"/>
+        <path d="M126 714A548 548 0 0 1 674 166M674 714A548 548 0 0 0 126 166"/>
+        <path d="M126 734H674M126 726V742M263 728V740M400 726V742M537 728V740M674 726V742"/>
+      </g>
+    </svg>
+    <img src="assets/images/profile.webp" width="640" height="640" alt="Portrait of Timmy Klamvik">
+  </div>
 
-                                            <a class="btn btn-cta-primary" href="graphics/graphics.html" target="_blank"><i class="fas fa-image"></i>See Visual Content</a>
-                                    </div>
-                                    <p>
-                                    
-                                    </p>
-                        <div class="content">
-                            <p>
-                                If you are interested in any of my skills please send me an email.
-                            </p>
-                            <a class="btn btn-cta-primary" href="mailto:timmy.klamvik@gmail.com" target="_blank"><i class="fas fa-paper-plane"></i> Contact me</a>
-                        </div><!--//content-->
-                    </div><!--//section-inner-->                 
-                </section><!--//section-->
+  <div class="intro">
+    <h1 id="name">Timmy Klamvik</h1>
+    <p class="lead">Data analyst, communicator and writer in Gothenburg, Sweden.</p>
+  </div>
 
-                <section class="projects section">
-                    <div class="section-inner">
-                        <h2 class="heading">Previous Projects (Some download links pending approval from Gothenburg University)</h2>
-                        <div class="content">
-                            <div class="item">
-                                <h3 class="title"><a href="#" target="_blank">Master Thesis - DIFFERENCES IN VACCINATED AND UNVACCINATED PERSONS' INFORMATION BEHAVIOR: Analyzing information sources' impact on Covid-19 vaccination outcomes in Sweden</a></h3>
-                                <h4 class="title1">Author: T. Klamvik</h4>
-                                <h5 class="title1">Abstract</h5>
-                                <p class="summary">The Covid-19 pandemic has had devastating consequences, but as of the end of 2021 vaccines are now readily available in many countries, meaning that there could be an end in sight to the pandemic. 
-                                    Yet, portions of the global population are still hesitant towards vaccines, choosing to reject them in favor staying unvaccinated. 
-                                    This thesis examined this phenomenon in the Swedish context by measuring Covid-19 vaccination outcomes against sociodemographic, trust, risk, and information factors. 
-                                    Online convenience and snowball sampling was used in order to collect 274 responses during the month of March 2022. 
-                                    These responses were analyzed using descriptive analytics as well as a binary logistic regression model with the intent of finding out how different information sources impacted vaccinated and unvaccinated persons’ decisions regarding their vaccination status. 
-                                    The study found that while vaccinated and unvaccinated persons differed in their information behavior, the information sources they considered to be impactful were not typically significant predictors of Covid-19 vaccination likelihood when paired with other variables. 
-                                    In light of the results, the study joins other existing literature in arguing for continued deployment of communication strategies depending on the target group, and recommends continued efforts to examine vaccine outcomes dependent on information sources.</p>
-                                <p><a class="more-link" href="/assets/downloads/ThesisFINAL.pdf" download="TimmyKlamvikPDF5"><i class="fas fa-external-link-alt"></i>Download Here</a></p>
-                            </div> <!--//item-->
+  <div class="game">
+    <button class="cryptex" id="cryptex" type="button" aria-label="Turn the cryptex to open a table you have not seen yet"></button>
+    <form class="console" id="console">
+      <label for="sql">Ask in SQL, or just press Run to use the query shown</label>
+      <div class="line">
+        <div class="field">
+          <span class="hint" id="hint" aria-hidden="true"></span>
+          <input id="sql" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go">
+        </div>
+        <button type="submit">Run</button>
+      </div>
+    </form>
+    <div class="tables" id="tables" role="group" aria-label="Open a table"></div>
+    <p class="found"><span id="found"></span> <button type="button" id="pause">Pause the hints</button></p>
+  </div>
+</section>
 
-                            <div class="item">
-                                <h3 class="title"><a href="#" target="_blank">Strategic Communication Plan</a></h3>
-                                <h4 class="title1">Authors: T. Klamvik, M. Teitch, J. Sodre, A. Giavridou, I. Gonzalez Sanz</h4>
-                                <h5 class="title1">Abstract</h5>
-                                <p class="summary">This Document is a strategic communication plan developed for a consulting and training company in central Gothenburg. It recommends a digital strategy based on the company's budget and current context.</p>
-                                <p><a class="more-link" href="/assets/downloads/PraxisComm.pdf" download="TimmyKlamvikPDF6"><i class="fas fa-external-link-alt"></i>Download Here</a></p>
-                            </div><!--//item-->
+<section class="result" id="result" aria-label="Query result">
+  <div class="sheet">
+    <div class="ran"><code id="ran"></code><span id="count" role="status"></span><button type="button" id="view" hidden></button></div>
+    <div id="output"></div>
+  </div>
+</section>
 
-                            <div class="item">
-                                <h3 class="title"><a href="#" target="_blank">Digital Content Strategy- Youth Capital</a></h3>
-                                <h4 class="title1">Authors: D. Ghorbani, T. Klamvik, M. Saxborn</h4>
-                                <h5 class="title1">Explanation</h5>
-                                <p class="summary">
-                                    Youth Capital is an NGO working hard to decrease youth unemployment in South Africa. As a part of a larger assignment, me and two peers designed a digital content strategy
-                                    in order to increase their reach. Using data and insights from the NGO, we suggested a plan that was tailor-made for the South African context where mobile data is expensive and not a given for the NGO's target audience.
-                                </p>
-                                <p><a class="more-link" href="https://gustimkl.wixsite.com/group9/" target="_blank"><i class="fas fa-external-link-alt"></i>See the website we made for the project here</a></p>
-                            </div><!--//item-->
+<!--
+  THE CV. This is the only place the content lives.
+  Each <section data-table> becomes a SQL table, each [data-row] a row and each
+  [data-col] a column, so an edit here changes both the page and the database.
+  data-value overrides the text of an element; data-type="int" makes a number.
+-->
+<div class="cv" id="cv">
+  <div class="cv-head">
+    <h2>The whole CV, no SQL needed</h2>
+    <p>Everything the queries can find, in one read.</p>
+  </div>
 
-                            <div class="item">
-                                <h3 class="title"><a href="#" target="_blank">Academic paper- Confidence in the police International students' perspective on police in Sweden and in their home countries - a quantitative study in variables that affect confidence</a></h3>
-                                <h4 class="title1">Authors: Andersson Stridh, Eder, Hsu, Klamvik, Persson</h4>
-                                <h5 class="title1">Abstract</h5>
-                                <p class="summary">This study aims to investigate whether variables such as gender, ethnicity, nationality, neighborhood of residence and previous encounters 
-                                    with the police affect the level of trust international students have towards the Swedish police and police in their home country. 
-                                    Furthermore, it also examines the discrepancy (or lack thereof) in the confidence that international students have in the Swedish police 
-                                    and the police in their home countries. Studies show that confidence in the police is the main attribute for successful communication between officers and civilians,
-                                     as well as for compliance and cooperation. To examine this, a quantitative survey was conducted where a total of 104 international students in 
-                                     Sweden participated in the survey. The results revealed that gender, victimization experience, and negative encounters with the police harm confidence in the police. 
-                                     On the other hand, previous encounters with the police and ethnicity did not have a significant effect. 
-                                     Overall, it could be determined that international students have more confidence in the Swedish police than in the police of their home countries. 
-                                     This relationship is complex and appears to vary greatly depending on the person’s background.</p>
-                                <p><a class="more-link" href="/assets/downloads/PoliceTrustDoc.pdf" download="TimmyKlamvikPDF4"><i class="fas fa-external-link-alt"></i>Download Here</a></p>
-                            </div><!--//item-->
+  <section data-table="about" id="about">
+    <h3>About</h3>
+    <div class="rows">
+      <article data-row class="about">
+        <p class="big" data-col="summary">My passion is to communicate data to inspire positive, unbiased and accurate change. A data analyst is as much a storyteller as a numbers person.</p>
+        <dl>
+          <div><dt>Name</dt><dd data-col="name">Timmy Klamvik</dd></div>
+          <div><dt>Based in</dt><dd data-col="location">Gothenburg, Sweden</dd></div>
+          <div><dt>Open to</dt><dd data-col="open_to">Remote work in any time zone, and relocation</dd></div>
+          <div><dt>Background</dt><dd data-col="background">MSc in Communication and BA in English Linguistics, with courses in sociology, psychology and statistics</dd></div>
+        </dl>
+      </article>
+    </div>
+  </section>
 
-                            <div class="item">
-                                <h3 class="title"><a href="#" target="_blank">National Culture affecting Police Trust? A quantitative study among international students in Sweden based on Hofstede's Power Distance Index</a></h3>
-                                <h4 class="title1">Authors: Andersson Stridh, Eder, Hsu, Klamvik, Persson</h4>
-                                <h5 class="title1">Abstract</h5>
-                                <p class="summary">The aim of this research is to find out if there is a difference in the degree of trust towards the police between students from cultures with high Power Distance and students from cultures with low Power Distance. 
-                                    Globalization has changed the world, intercultural skills are increasingly in demand in companies as well as in private life. 
-                                    This is why many students are drawn to study abroad, in order to develop their intercultural skills. 
-                                    As a base for this paper, primarily Gert Hofstede's Power Distance Index was used. The question is important, on the one hand, 
-                                    because dealing with different cultures is increasingly important and, on the other hand, because trust in the police is an important prerequisite for police performance
-                                     and efficiency. In order to find an answer to the question, a quantitative survey was conducted. A total of 104 international students in Sweden participated in the survey. 
-                                     The results showed that there is little evidence suggesting that coming from a country with a high or low power distance has an effect on trust in the police.
-                                      Moreover, it could be found that women on average have more trust in the police and that there is a complex relationship between ethnicity and trust in the police. 
-                                      Thus, continuous intercultural training is recommended.</p>
-                                <p><a class="more-link" href="/assets/downloads/PoliceTrustICCDoc.pdf" download="TimmyKlamvikPDF3"><i class="fas fa-external-link-alt"></i>Download Here</a></p>
-                            </div><!--//item-->
-                            <!--
-                            <div class="item">
-                                <h3 class="title"><a href="#" target="_blank">Opinion Article- Using Milton Bennett's Intercultural Sensitivity model to understand the discourse surrounding covid-19</a></h3>
-                                <h4 class="title1">Author: T. Klamvik</h4>
-                                <h5 class="title1">Abstract</h5>
-                                <p class="summary">It has recently become apparent, that not only are African-Americans disproportionately affected by issues of exclusion and police brutality, 
-                                    but when it comes to the mortality rates from the COVID-19 virus, African-Americans are also seemingly suffering more from the virus. 
-                                    In turn, this has helped fuel research into Vitamin-D deficiencies which might be a major factor in COVID-19 hospitalization and death. 
-                                    Unfortunately, another worrying development has also followed: With an easy explanation for the disproportionate amounts of 
-                                    African-Americans being affected by the virus, it appears as if many Americans have begun disregarding cultural and societal factors that might further amplify 
-                                    these death tolls. This article discusses this issue.</p>
-                                <p><a class="more-link" href="#" target="_blank"><i class="fas fa-external-link-alt"></i>Download Unavailable</a></p>
-                            </div>//item-->
-                            <div class="item">
-                                <h3 class="title"><a href="#" target="_blank">Statistics Assignment- 3 Regression Models</a></h3>
-                                <h4 class="title1">Authors: D. Eliasson, T. Klamvik</h4>
-                                <h5 class="title1">Abstract</h5>
-                                <p class="summary">For this assignment, me and my partner produced three independent regression models. The document is in Swedish, but since the language of statistics is global, you can use it to see how I work with multivariate, logistic and time-series models.</p>
-                                <p><a class="more-link" href="/assets/downloads/RegressionModels.pdf" download="TimmyKlamvikPDF2"><i class="fas fa-external-link-alt"></i>Download Here</a></p>
-                            </div><!--//item-->
+  <section data-table="roles" id="roles">
+    <h3>What I do</h3>
+    <div class="rows two">
+      <article data-row>
+        <h4 data-col="role">Data analyst</h4>
+        <p data-col="summary">I combine statistics with a background in digital design to make effective, accurate visuals that are easy to understand.</p>
+        <ul data-col="specialties">
+          <li>Data cleaning and descriptive statistics</li>
+          <li>Multivariate regression models in Stata</li>
+          <li>R with RStudio, R Markdown and ggplot2</li>
+          <li>SQL sorting, filtering and type conversion</li>
+          <li>Dashboards in Tableau and Power BI</li>
+          <li>Presenting to audiences at every level of expertise</li>
+        </ul>
+        <a data-col="link" href="graphics/data.html">See the data portfolio</a>
+      </article>
+      <article data-row>
+        <h4 data-col="role">Communicator</h4>
+        <p data-col="summary">I help international organizations solve cultural miscommunication, find gaps in shared knowledge and produce content that works across the globe.</p>
+        <ul data-col="specialties">
+          <li>Cross-cultural frameworks (Hofstede, Trompenaars, TOPOI)</li>
+          <li>Intercultural consulting</li>
+          <li>Stakeholder and knowledge management</li>
+          <li>Digital content strategy, KPIs and SEO/SEM</li>
+          <li>Strategic communication plans</li>
+          <li>Website maintenance (HTML5, CSS3, JS)</li>
+        </ul>
+        <a data-col="link" href="assets/downloads/PraxisComm.pdf">Read a communication plan</a>
+      </article>
+      <article data-row>
+        <h4 data-col="role">Writer</h4>
+        <p data-col="summary">Writing is a passion at work and outside it. I publish fiction, and I make content for tabletop role-playing games.</p>
+        <ul data-col="specialties">
+          <li>Academic writing and APA citation</li>
+          <li>Reports and content production</li>
+          <li>Professional communication</li>
+          <li>Published fiction as T.J.J. Klamvik</li>
+        </ul>
+        <a data-col="link" href="https://www.amazon.com/stores/T.J.J.-Klamvik/author/B0BLLT3LK3">See the published fiction</a>
+      </article>
+      <article data-row>
+        <h4 data-col="role">Graphic designer</h4>
+        <p data-col="summary">I translate complex ideas into visual stories, from book covers to reports.</p>
+        <ul data-col="specialties">
+          <li>AI-assisted image making</li>
+          <li>Photobashing and editing in Photoshop</li>
+          <li>Front-end aesthetics and usability</li>
+          <li>Visual reports in Canva</li>
+          <li>Consistent brand messaging</li>
+        </ul>
+        <a data-col="link" href="graphics/graphics.html">See the visual portfolio</a>
+      </article>
+    </div>
+  </section>
 
-                        </div><!--//content-->  
-                    </div><!--//section-inner-->                 
-                </section><!--//section-->
-            </div><!--//primary-->
+  <section data-table="skills" id="skills">
+    <h3>Skills</h3>
+    <div class="rows skills">
+      <article data-row><h4 data-col="skill">Word, Excel and PowerPoint</h4><p class="level"><span data-col="level">Expert</span><i data-col="score" data-type="int" data-value="4"></i></p><p data-col="note">The full Office suite, including Excel macros and commands.</p></article>
+      <article data-row><h4 data-col="skill">Photoshop, GIMP and Canva</h4><p class="level"><span data-col="level">Advanced</span><i data-col="score" data-type="int" data-value="3"></i></p><p data-col="note">Digital design tools for visuals that are easy to take in.</p></article>
+      <article data-row><h4 data-col="skill">SQL</h4><p class="level"><span data-col="level">Intermediate</span><i data-col="score" data-type="int" data-value="2"></i></p><p data-col="note">Mostly BigQuery, and transferable to other database systems.</p></article>
+      <article data-row><h4 data-col="skill">Stata</h4><p class="level"><span data-col="level">Intermediate</span><i data-col="score" data-type="int" data-value="2"></i></p><p data-col="note">Running statistical models and showing the results visually.</p></article>
+      <article data-row><h4 data-col="skill">HTML and CSS</h4><p class="level"><span data-col="level">Intermediate</span><i data-col="score" data-type="int" data-value="2"></i></p><p data-col="note">Website maintenance and intermediate-level creation.</p></article>
+      <article data-row><h4 data-col="skill">Tableau and Power BI</h4><p class="level"><span data-col="level">Beginner</span><i data-col="score" data-type="int" data-value="1"></i></p><p data-col="note">Primarily Tableau, with some Power BI.</p></article>
+      <article data-row><h4 data-col="skill">R</h4><p class="level"><span data-col="level">Beginner</span><i data-col="score" data-type="int" data-value="1"></i></p><p data-col="note">Learning to run more complex statistical models.</p></article>
+      <article data-row><h4 data-col="skill">Python</h4><p class="level"><span data-col="level">Beginner</span><i data-col="score" data-type="int" data-value="1"></i></p><p data-col="note">Basic knowledge of the language.</p></article>
+      <article data-row><h4 data-col="skill">Maya, ZBrush and Blender</h4><p class="level"><span data-col="level">Beginner</span><i data-col="score" data-type="int" data-value="1"></i></p><p data-col="note">Modelling and animation.</p></article>
+    </div>
+  </section>
 
-            <div class="secondary col-lg-4 col-12">
-                 <aside class="info aside section">
-                    <div class="section-inner">
-                        <h2 class="heading sr-only">Basic Information</h2>
-                        <div class="content">
-                            <ul class="list-unstyled">
-                                <li><i class="fas fa-map-marker-alt"></i><span class="sr-only">Location:</span>Gothenburg, Sweden</li>
-                                <li><i class="fas fa-envelope"></i><span class="sr-only">Email:</span><a href="mailto:timmy.klamvik@gmail.com">timmy.klamvik@gmail.com</a></li>
-                                <li><i class="fas fa-link"></i><span class="sr-only">Website:</span><a href="https://timmyklamvik.github.io/">https://timmyklamvik.github.io</a></li>
-                            </ul>
-                        </div><!--//content-->  
-                    </div><!--//section-inner-->                 
-                </aside><!--//aside-->
-                
-                <aside class="skills aside section">
-                    <div class="section-inner">
-                        <h2 class="heading">Skills</h2>
-                        <div class="content">
-                            <p class="intro">
-                                Practical computer skills and proficiencies</p>
-                            
-                            <div class="skillset">
-                               
-                                <div class="item">
-                                    <h3 class="level-title">Word, Excel &amp; Powerpoint<span class="level-label" data-toggle="tooltip" data-placement="left" data-animation="true" title="Full mastery over the office-suite. Including Excel Macros and commands."><i class="fas fa-info-circle"></i>Expert</span></h3>
-                                    <div class="level-bar">
-                                        <div class="level-bar-inner" data-level="99%">
-                                        </div>                                      
-                                    </div><!--//level-bar-->                                 
-                                </div><!--//item-->
-                                <div class="item">
-                                    <h3 class="level-title">Photoshop, GIMP &amp; Canva<span class="level-label" data-toggle="tooltip" data-placement="left" data-animation="true" title="Good proficiency with digital design tools to create easily processed visuals."><i class="fas fa-info-circle"></i>Advanced</span></h3>
-                                    <div class="level-bar">
-                                        <div class="level-bar-inner" data-level="75%">
-                                        </div>                                      
-                                    </div><!--//level-bar-->                                 
-                                </div><!--//item-->
-                                <div class="item">
-                                    <h3 class="level-title">STATA<span class="level-label" data-toggle="tooltip" data-placement="left" data-animation="true" title="Good knowledge in how to run different statistical models and then show these visually"><i class="fas fa-info-circle"></i>Intermediate</span></h3>
-                                    <div class="level-bar">
-                                        <div class="level-bar-inner" data-level="50%">
-                                        </div>                                      
-                                    </div><!--//level-bar-->                                 
-                                </div><!--//item-->
-                                <div class="item">
-                                    <h3 class="level-title">SQL<span class="level-label" data-toggle="tooltip" data-placement="left" data-animation="true" title="Primarily knowledgeable in BigQuery, but can translate skills to other database management systems"><i class="fas fa-info-circle"></i>Intermediate</span></h3>
-                                    <div class="level-bar">
-                                        <div class="level-bar-inner" data-level="50%">
-                                        </div>                                      
-                                    </div><!--//level-bar-->                                 
-                                </div><!--//item-->
-                                <div class="item">
-                                    <h3 class="level-title">Tableau &amp; PowerBI<span class="level-label" data-toggle="tooltip" data-placement="left" data-animation="true" title="Primarily a tableau user, but I have begun experimenting with PowerBI recently as well"><i class="fas fa-info-circle"></i>Beginner</span></h3>
-                                    <div class="level-bar">
-                                        <div class="level-bar-inner" data-level="35%">
-                                        </div>                                      
-                                    </div><!--//level-bar-->                                 
-                                </div><!--//item-->
-                                <div class="item">
-                                    <h3 class="level-title">R Programming<span class="level-label" data-toggle="tooltip" data-placement="left" data-animation="true" title="Still learning how to run more complex statistical models in R"><i class="fas fa-info-circle"></i>Beginner</span></h3>
-                                    <div class="level-bar">
-                                        <div class="level-bar-inner" data-level="35%">
-                                        </div>                                      
-                                    </div><!--//level-bar-->                                 
-                                </div><!--//item-->
-                                <div class="item">
-                                    <h3 class="level-title">HTML &amp; CSS3<span class="level-label" data-toggle="tooltip" data-placement="left" data-animation="true" title="Can use HTML5 and CSS3 stylesheets effectively for website maintenance and intermediate level creation."><i class="fas fa-info-circle"></i>Intermediate</span></h3>
-                                    <div class="level-bar">
-                                        <div class="level-bar-inner" data-level="60%">
-                                        </div>                                      
-                                    </div><!--//level-bar-->                                 
-                                </div><!--//item-->
-                                <div class="item">
-                                    <h3 class="level-title">Maya &amp; Zbrush &amp; Blender<span class="level-label" data-toggle="tooltip" data-placement="left" data-animation="true" title="Knowledge in modelling and animation in respective software"><i class="fas fa-info-circle"></i>Beginner</span></h3>
-                                    <div class="level-bar">
-                                        <div class="level-bar-inner" data-level="30%">
-                                        </div>                                      
-                                    </div><!--//level-bar-->                                 
-                                </div><!--//item-->
-                                
-                                <div class="item">
-                                    <h3 class="level-title">Python<span class="level-label" data-toggle="tooltip" data-placement="left" data-animation="true" title="Basic knowledge of Python as a programming language"><i class="fas fa-info-circle"></i>Beginner</span></h3>
-                                    <div class="level-bar">
-                                        <div class="level-bar-inner" data-level="30%">
-                                        </div>                                      
-                                    </div><!--//level-bar-->                                 
-                                </div><!--//item-->
+  <section data-table="experience" id="experience">
+    <h3>Experience</h3>
+    <div class="rows time">
+      <article data-row>
+        <p class="when" data-col="years">2021</p>
+        <div><h4 data-col="title">Strategic communication plan</h4><p class="org" data-col="organization">Lenzo (university assignment)</p>
+        <ul data-col="details"><li>Designed and developed a 21-page strategic communication report with a group of peers</li><li>Used social media data to justify marketing strategies for professional clients</li></ul></div>
+      </article>
+      <article data-row>
+        <p class="when" data-col="years">2021</p>
+        <div><h4 data-col="title">Digital strategy consultant</h4><p class="org" data-col="organization">Youth Capital, South Africa (university assignment)</p>
+        <ul data-col="details"><li>Designed a digital strategy for an NGO with a team of peers</li><li>Planned three objectives in line with the organization's goals, data and budget</li></ul></div>
+      </article>
+      <article data-row>
+        <p class="when" data-col="years">2020</p>
+        <div><h4 data-col="title">Insurance agent</h4><p class="org" data-col="organization">Folksam</p>
+        <ul data-col="details"><li>In charge of customer negotiation, service and support</li><li>Fast-paced environment with internal sales objectives</li><li>Completed a six-week professional certification course in three weeks</li></ul></div>
+      </article>
+      <article data-row>
+        <p class="when" data-col="years">2013–2018</p>
+        <div><h4 data-col="title">Sales clerk</h4><p class="org" data-col="organization">Various businesses</p>
+        <ul data-col="details"><li>Worked and studied at the same time</li><li>Customer relations and service</li><li>Inventory management and internal marketing decisions</li></ul></div>
+      </article>
+    </div>
+  </section>
 
-                                <p><a class="more-link" href="/assets/downloads/TimmyKlamvikCV.pdf" download="TimmyKlamvik-RESUME"><i class="fas fa-external-link-alt"></i>Download Full Resume here</a></p> 
-                            </div>              
-                        </div><!--//content-->  
-                    </div><!--//section-inner-->                 
-                </aside><!--//aside-->
+  <section data-table="education" id="education">
+    <h3>Education</h3>
+    <div class="rows time">
+      <article data-row><p class="when" data-col="years">2020–2022</p><div><h4 data-col="degree">MSc in Communication</h4><p class="org" data-col="school">University of Gothenburg</p></div></article>
+      <article data-row><p class="when" data-col="years">2018–2019</p><div><h4 data-col="degree">Exchange year, 3.77 GPA</h4><p class="org" data-col="school">University at Albany</p></div></article>
+      <article data-row><p class="when" data-col="years">2015–2018</p><div><h4 data-col="degree">BA in English Linguistics</h4><p class="org" data-col="school">University of Gothenburg</p></div></article>
+    </div>
+  </section>
 
-                <aside class="education aside section">
-                    <div class="section-inner">
-                        <h2 class="heading">Education</h2>
-                        <div class="content">
-                            <div class="item">                      
-                                <h3 class="title"><i class="fas fa-graduation-cap"></i> MSc in Communication</h3>
-                                <h4 class="university">Gothenburg University <span class="year">(2020-2022)</span></h4>
-                            </div><!--//item-->
-                            <div class="item">                      
-                                <h3 class="title"><i class="fas fa-graduation-cap"></i> Exchange year</h3>
-                                <h4 class="university">University at Albany <span class="year">(2018-2019)</span></h4>
-                            </div><!--//item-->
-                            <div class="item">
-                                <h3 class="title"><i class="fas fa-graduation-cap"></i> BA English Linguistics</h3>
-                                <h4 class="university">Gothenburg University <span class="year">(2015-2018)</span></h4>
-                            </div><!--//item-->
-                        </div><!--//content-->
-                    </div><!--//section-inner-->
-                </aside><!--//section-->
-                            
-                <aside class="languages aside section">
-                    <div class="section-inner">
-                        <h2 class="heading">Languages</h2>
-                        <div class="content">
-                            <ul class="list-unstyled">
-                                <li class="item">
-                                    <span class="title"><strong>Swedish:</strong></span>
-                                    <span class="level">Native Speaker <br class="visible-xs"/><i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> </span>
-                                </li><!--//item-->
-                                <li class="item">
-                                    <span class="title"><strong>English:</strong></span>
-                                    <span class="level">C2 Proficiency (CEFR) <br class="visible-xs"/><i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> <i class="fas fa-star"></i> </span>
-                                </li><!--//item-->
-                            </ul>
-                        </div><!--//content-->
-                    </div><!--//section-inner-->
-                </aside><!--//section-->
+  <section data-table="projects" id="projects">
+    <h3>Projects and papers</h3>
+    <div class="rows two">
+      <article data-row>
+        <h4 data-col="title">Master's thesis: vaccinated and unvaccinated persons' information behavior</h4>
+        <p class="org"><span data-col="kind">Thesis</span> by <span data-col="authors">T. Klamvik</span></p>
+        <p data-col="summary">Measured how information sources affected Covid-19 vaccination in Sweden, using 274 survey responses and a binary logistic regression. The two groups behaved differently, but the sources they called impactful were not typically significant predictors.</p>
+        <a data-col="link" href="assets/downloads/ThesisFINAL.pdf">Read the thesis (PDF)</a>
+      </article>
+      <article data-row>
+        <h4 data-col="title">Confidence in the police among international students</h4>
+        <p class="org"><span data-col="kind">Paper</span> by <span data-col="authors">Andersson Stridh, Eder, Hsu, Klamvik, Persson</span></p>
+        <p data-col="summary">A survey of 104 international students. They trusted the Swedish police more than the police at home, and gender, victimization and negative encounters all affected confidence.</p>
+        <a data-col="link" href="assets/downloads/PoliceTrustDoc.pdf">Read the paper (PDF)</a>
+      </article>
+      <article data-row>
+        <h4 data-col="title">Does national culture affect police trust?</h4>
+        <p class="org"><span data-col="kind">Paper</span> by <span data-col="authors">Andersson Stridh, Eder, Hsu, Klamvik, Persson</span></p>
+        <p data-col="summary">Tested Hofstede's Power Distance Index in a survey of 104 international students and found little evidence that it affects trust in the police.</p>
+        <a data-col="link" href="assets/downloads/PoliceTrustICCDoc.pdf">Read the paper (PDF)</a>
+      </article>
+      <article data-row>
+        <h4 data-col="title">Three regression models</h4>
+        <p class="org"><span data-col="kind">Statistics</span> by <span data-col="authors">D. Eliasson, T. Klamvik</span></p>
+        <p data-col="summary">Multivariate, logistic and time-series models. The document is in Swedish, but the statistics are universal.</p>
+        <a data-col="link" href="assets/downloads/RegressionModels.pdf">Read the models (PDF)</a>
+      </article>
+      <article data-row>
+        <h4 data-col="title">Strategic communication plan</h4>
+        <p class="org"><span data-col="kind">Strategy</span> by <span data-col="authors">T. Klamvik, M. Teich, J. Sodre, A. Giavridou, I. Gonzalez Sanz</span></p>
+        <p data-col="summary">A digital strategy for a consulting and training company in central Gothenburg, based on its budget and context.</p>
+        <a data-col="link" href="assets/downloads/PraxisComm.pdf">Read the plan (PDF)</a>
+      </article>
+      <article data-row>
+        <h4 data-col="title">Digital content strategy for Youth Capital</h4>
+        <p class="org"><span data-col="kind">Strategy</span> by <span data-col="authors">D. Ghorbani, T. Klamvik, M. Saxborn</span></p>
+        <p data-col="summary">A plan to extend the reach of an NGO fighting youth unemployment in South Africa, where mobile data is expensive.</p>
+        <a data-col="link" href="https://gustimkl.wixsite.com/group9/">Visit the project site</a>
+      </article>
+    </div>
+  </section>
 
-                <aside class="info aside section" id="certifications">
-                    <div class="section-inner">
-                        <h2 class="heading">Certifications</h2>
-                        <div class="content">
-                            <ul class="list-unstyled">
-                                <li>The Fundamentals of Digital Marketing</li>
-                                <li>Google Data Analytics</li>
-                                <li>Automating with Python (unfinished)</li>
+  <section data-table="portfolio" id="portfolio">
+    <h3>Portfolio</h3>
+    <div class="rows gallery">
+      <article data-row><a data-col="link" href="graphics/images/fulls/family1.png"><img loading="lazy" src="assets/images/portfolio/family1.webp" width="560" height="560" alt="Infographic comparing the importance of family in Albania, Sweden and the US"></a><h4 data-col="title">The importance of family, across countries</h4><p class="org" data-col="kind">data</p></article>
+      <article data-row><a data-col="link" href="graphics/images/fulls/spotify.png"><img loading="lazy" src="assets/images/portfolio/spotify.webp" width="560" height="560" alt="Infographic of Spotify hit genres from 2000 to 2019"></a><h4 data-col="title">Spotify statistics</h4><p class="org" data-col="kind">data</p></article>
+      <article data-row><a data-col="link" href="graphics/images/fulls/praxis.pdf"><img loading="lazy" src="assets/images/portfolio/praxis.webp" width="560" height="560" alt="Cover of the strategic communication plan"></a><h4 data-col="title">Communication plan</h4><p class="org" data-col="kind">data</p></article>
+      <article data-row><a data-col="link" href="graphics/graphics.html"><img loading="lazy" src="assets/images/portfolio/01.webp" width="370" height="560" alt="Book cover of The Last Spell Knight"></a><h4 data-col="title">Cover of The Last Spell Knight</h4><p class="org" data-col="kind">visual</p></article>
+      <article data-row><a data-col="link" href="graphics/graphics.html"><img loading="lazy" src="assets/images/portfolio/10.webp" width="389" height="560" alt="Book cover of The Gentle Stirrings of a Soul Beneath"></a><h4 data-col="title">Cover of The Gentle Stirrings of a Soul Beneath</h4><p class="org" data-col="kind">visual</p></article>
+      <article data-row><a data-col="link" href="graphics/graphics.html"><img loading="lazy" src="assets/images/portfolio/11.webp" width="559" height="560" alt="Double exposure character art promoting the novel Siren's Call"></a><h4 data-col="title">Character promo for Siren's Call</h4><p class="org" data-col="kind">visual</p></article>
+      <article data-row><a data-col="link" href="graphics/graphics.html"><img loading="lazy" src="assets/images/portfolio/02.webp" width="560" height="377" alt="Wizard in a deep green forest"></a><h4 data-col="title">Promo for The Last Spell Knight</h4><p class="org" data-col="kind">visual</p></article>
+      <article data-row><a data-col="link" href="graphics/graphics.html"><img loading="lazy" src="assets/images/portfolio/06.webp" width="205" height="205" alt="Pencil-style drawing of an astronaut"></a><h4 data-col="title">Pen and graphite, made with AI</h4><p class="org" data-col="kind">visual</p></article>
+    </div>
+  </section>
 
-                                <p><a class="more-link" href="https://www.linkedin.com/in/timmy-klamvik-b71102193/" target="_blank"><i class="fas fa-external-link-alt"></i>Please visit my LinkedIn for IDs</a></p> 
-                            </ul>
-                        </div><!--//content-->  
-                    </div><!--//section-inner-->                 
-                </aside><!--//aside-->
+  <section data-table="languages" id="languages">
+    <h3>Languages</h3>
+    <div class="rows two">
+      <article data-row><h4 data-col="language">Swedish</h4><p data-col="level">Native speaker</p></article>
+      <article data-row><h4 data-col="language">English</h4><p data-col="level">C2 proficiency (CEFR)</p></article>
+    </div>
+  </section>
 
-            </div><!--//secondary-->    
-        </div><!--//row-->
-    </div><!--//masonry-->
-    
-    <!-- ******FOOTER****** --> 
-    <footer class="footer">
-        <div class="container text-center">
-                <!--/* This template is free as long as you keep the attribution link below. Thank you for your support. :) If you'd like to use the template without the attribution, you can buy the commercial license via our website: themes.3rdwavemedia.com
-                <small class="copyright">Designed with <i class="fas fa-heart"></i> by <a href="https://themes.3rdwavemedia.com" target="_blank">Xiaoying Riley</a> for developers</small>
-                */-->
-        </div><!--//container-->
-    </footer><!--//footer-->
- 
-    <!-- Javascript -->          
-    <script type="text/javascript" src="assets/plugins/jquery-3.4.1.min.js"></script>
-    <script type="text/javascript" src="assets/plugins/popper.min.js"></script> 
-    <script type="text/javascript" src="assets/plugins/bootstrap/js/bootstrap.min.js"></script>    
-    <script type="text/javascript" src="assets/plugins/jquery-rss/dist/jquery.rss.min.js"></script> 
-    <!-- github calendar plugin -->
-    <script type="text/javascript" src="assets/plugins/github-calendar/dist/github-calendar.min.js"></script>
-    <!-- github activity plugin -->
-    <script type="text/javascript" src="//cdnjs.cloudflare.com/ajax/libs/mustache.js/0.7.2/mustache.min.js"></script>
-    <script type="text/javascript" src="assets/plugins/github-activity/github-activity-0.1.5.min.js"></script>
-    <!-- custom js -->
-    <script type="text/javascript" src="assets/js/main.js"></script>            
+  <section data-table="certs" id="certs">
+    <h3>Certifications</h3>
+    <div class="rows two">
+      <article data-row><h4 data-col="title">Google Data Analytics</h4><p data-col="issuer">Google, on Coursera</p><p class="org" data-col="status">2022</p></article>
+      <article data-row><h4 data-col="title">Fundamentals of Digital Marketing</h4><p data-col="issuer">Google Digital Garage</p><p class="org" data-col="status">2021</p></article>
+      <article data-row><h4 data-col="title">Automating with Python</h4><p class="org" data-col="status">Unfinished</p></article>
+    </div>
+  </section>
+
+  <section data-table="contact" id="contact">
+    <h3>Contact</h3>
+    <div class="rows contact">
+      <article data-row><h4 data-col="channel">LinkedIn</h4><a data-col="address" href="https://www.linkedin.com/in/timmy-klamvik-b71102193/">timmy-klamvik</a></article>
+      <article data-row><h4 data-col="channel">GitHub</h4><a data-col="address" href="https://github.com/TimmyKlamvik">TimmyKlamvik</a></article>
+      <article data-row><h4 data-col="channel">Twitter</h4><a data-col="address" href="https://twitter.com/TKlamvik">TKlamvik</a></article>
+      <article data-row><h4 data-col="channel">PDF CV</h4><a data-col="address" href="assets/downloads/TimmyKlamvikCV.pdf">Download</a></article>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer>
+  <p>Timmy Klamvik, Gothenburg. The queries run on a real SQLite database inside your browser.</p>
+  <a href="#top">Back to the cryptex</a>
+</footer>
+
+<script src="assets/vendor/sqljs/sql-wasm-browser.js" defer></script>
+<script src="assets/js/codex.js" defer></script>
 </body>
-</html> 
-
+</html>

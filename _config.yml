@@ -1,0 +1,4 @@
+# GitHub Pages: keep working notes out of the published site.
+exclude:
+  - checkpoint.md
+  - license.txt

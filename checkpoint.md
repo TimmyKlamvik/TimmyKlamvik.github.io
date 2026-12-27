@@ -13,14 +13,13 @@ should ever be stuck, so every table is one tap away and the whole CV is on the 
 
 ## Where we are
 
-Round 1, the redesign, is built and waiting for review.
+Round 2 is built and waiting for review, in the same pull request as round 1.
 
-- The query box runs real SQLite in the browser (sql.js), read-only.
-- Suggested queries cycle in the box. Run, with nothing typed, uses the one shown.
-- A bare table name works, and mistakes get a plain explanation and a working query.
-- The cryptex spells the current table. Clicking it opens the next unseen one.
-- The full CV sits below as normal HTML, for people in a hurry and for Google.
-- Added `sitemap.xml`, `robots.txt`, a canonical link and a share image.
+- Round 1: the query box (real SQLite, read-only), cycling suggestions, the cryptex, plain
+  explanations for mistakes, the full CV as normal HTML, `sitemap.xml` and `robots.txt`.
+- Round 2: all content now follows the April 2026 CV, translated to English. Skills are a plain
+  list. New `projects` table for apps. A "Next" button under each answer, so a phone visitor can
+  tap through everything. Simpler shapes, and a timeline that draws itself on scroll.
 
 ## How it works
 
@@ -44,15 +43,18 @@ Opening the file directly will not load the database.
 
 - The Google verification tag and Analytics tag must survive any redesign.
 - Raw CV and letter files stay out of the repository unless Timmy says otherwise.
-- Skill levels are words plus a 1 to 4 score, replacing the old percentages.
+- Skills are never ranked or scored.
+- The site stays broad: data, IT and communication. Gothenburg first, open to work elsewhere.
+- Phones come first. Check every change at 360 px wide.
+- The page is in English for now, although the CV is in Swedish.
 
 ## Next
 
-- [ ] Update content from the current CV and personal letter. It still comes from the old
-      site and the 2022 PDF, so nothing after 2022 is included.
-- [ ] Replace the downloadable PDF CV.
-- [ ] Put the email address back in the contact section.
-- [ ] Decide which kind of role the site leads with.
+- [ ] Add apps to `projects`: name, what it does, what it is made with, link.
+- [ ] Contact: decide on the email address. The page has only LinkedIn and GitHub.
+- [ ] Decide on a new PDF CV. The page no longer links to the 2022 one, but the old file is still
+      in `assets/downloads/`.
+- [ ] Decide whether to offer the page in Swedish too.
 - [ ] Submit `sitemap.xml` in Search Console after the redesign is live.
 - [ ] Bring `graphics/data.html` and `graphics/graphics.html` into the new style. The gallery
       links to `images/fulls/02.png`, which is missing.

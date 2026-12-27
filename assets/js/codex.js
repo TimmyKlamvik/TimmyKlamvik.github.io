@@ -87,29 +87,32 @@
       buttons[name].classList.add('seen');
       buttons[name].setAttribute('aria-label', `${name}, opened`);
     });
+    next.textContent = unseen() ? `Next: ${unseen()}` : 'Get in touch';
     $('found').textContent = seen.size === names.length
       ? 'Every table opened. You know me now, so say hello!'
       : `${seen.size} of ${names.length} tables opened.`;
   }
 
-  cryptex.addEventListener('click', () => {
-    const next = names.find(n => !seen.has(n)) || names[Math.floor(Math.random() * names.length)];
-    run(`SELECT * FROM ${next}`);
-  });
+  const unseen = () => names.find(n => !seen.has(n));
+  const turn = () => run(`SELECT * FROM ${unseen() || names[Math.floor(Math.random() * names.length)]}`);
+  cryptex.addEventListener('click', turn);
+
+  // On a phone the answer fills the screen, so the way onward sits below it.
+  const next = $('next');
+  next.addEventListener('click', () => unseen() ? turn() : $('contact').scrollIntoView());
 
   /* ---- Cycling suggestions ---- */
 
   const suggestions = [
-    ['SELECT * FROM skills', 'skills'],
     ['SELECT * FROM experience', 'experience'],
-    ['SELECT * FROM skills WHERE score > 1', 'skills'],
+    ['SELECT * FROM skills', 'skills'],
+    ["SELECT * FROM skills WHERE area = 'Data'", 'skills'],
     ['SELECT * FROM projects', 'projects'],
     ['SELECT * FROM education', 'education'],
-    ["SELECT * FROM portfolio WHERE kind = 'data'", 'portfolio'],
-    ['SELECT * FROM roles', 'roles'],
-    ['SELECT degree, school FROM education', 'education'],
-    ['SELECT * FROM languages', 'languages'],
+    ['SELECT title, company FROM experience', 'experience'],
     ['SELECT * FROM certs', 'certs'],
+    ['SELECT * FROM papers', 'papers'],
+    ["SELECT * FROM visuals WHERE kind = 'data'", 'visuals'],
     ['SELECT * FROM contact', 'contact']
   ];
   let at = 0, current = suggestions[0], paused = false, timer;
@@ -224,7 +227,7 @@
 
   function reveal() {
     const { top } = $('result').getBoundingClientRect();
-    if (top > innerHeight * 0.55 || top < 0) $('result').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
+    if (top > innerHeight * 0.55 || top < -40) $('result').scrollIntoView({ behavior: calm ? 'auto' : 'smooth', block: 'start' });
   }
 
   /* ---- Showing the answer ---- */
@@ -240,7 +243,7 @@
     let raw = false;
     const paint = () => {
       output.replaceChildren(raw ? plain : designed);
-      view.textContent = raw ? 'Show as page' : 'Show as table';
+      view.textContent = raw ? 'As page' : 'As table';
     };
     view.hidden = false;
     view.onclick = () => { raw = !raw; paint(); };

@@ -2,9 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Timmy Klamvik | Data Analyst, Communicator and Writer | CV</title>
+<title>Timmy Klamvik | IT, Data and Communication | CV</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="CV and portfolio of Timmy Klamvik, a data analyst, communicator and writer in Gothenburg, Sweden. Query it with SQL, or read it straight through.">
+<meta name="description" content="CV of Timmy Klamvik in Gothenburg, Sweden: IT support, SQL, data analysis and communication. Query it with SQL, or read it straight through.">
 <meta name="author" content="Timmy Klamvik">
 <meta name="google-site-verification" content="XEz9BhwLwcgvkSfqmbpWnb-LvyGz2Tut8J3-NViiph4" />
 <meta name="theme-color" content="#2c060c">
@@ -12,7 +12,7 @@
 <link rel="icon" href="favicon.ico">
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Timmy Klamvik: a CV you can query">
-<meta property="og:description" content="Data analyst, communicator and writer in Gothenburg, Sweden. Try SELECT * FROM skills.">
+<meta property="og:description" content="IT, data and communication in Gothenburg, Sweden. Try SELECT * FROM experience.">
 <meta property="og:url" content="https://timmyklamvik.github.io/">
 <meta property="og:image" content="https://timmyklamvik.github.io/assets/images/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -38,14 +38,15 @@
     "name": "Timmy Klamvik",
     "url": "https://timmyklamvik.github.io/",
     "image": "https://timmyklamvik.github.io/assets/images/profile.png",
-    "jobTitle": ["Data Analyst", "Communicator", "Intercultural Trainer"],
+    "jobTitle": "IT Support",
+    "worksFor": {"@type": "Organization", "name": "ICA Gruppen"},
     "address": {"@type": "PostalAddress", "addressLocality": "Gothenburg", "addressCountry": "SE"},
     "alumniOf": [
       {"@type": "CollegeOrUniversity", "name": "University of Gothenburg", "sameAs": "https://www.gu.se/en"},
       {"@type": "CollegeOrUniversity", "name": "University at Albany", "sameAs": "https://www.albany.edu/"}
     ],
     "knowsLanguage": ["sv", "en"],
-    "knowsAbout": ["Data analysis", "SQL", "Stata", "R", "Tableau", "Power BI", "Intercultural communication"],
+    "knowsAbout": ["SQL", "Data analysis", "IT support", "Microsoft 365", "Power BI", "Tableau", "Python", "Intercultural communication"],
     "sameAs": [
       "https://www.linkedin.com/in/timmy-klamvik-b71102193/",
       "https://twitter.com/TKlamvik",
@@ -63,7 +64,7 @@
   <a class="mark" href="#top">Timmy Klamvik</a>
   <nav aria-label="Main">
     <a href="#cv">Read the CV</a>
-    <a href="assets/downloads/TimmyKlamvikCV.pdf" download>Download PDF</a>
+    <a href="#projects">Projects</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
@@ -73,13 +74,13 @@
   <div class="portrait">
     <svg class="geometry" viewBox="0 0 800 800" aria-hidden="true">
       <g fill="none" stroke="currentColor">
-        <circle cx="400" cy="400" r="182"/><circle cx="400" cy="400" r="190"/>
-        <circle cx="400" cy="400" r="330"/><circle cx="400" cy="400" r="338"/>
-        <rect x="126" y="166" width="548" height="548"/>
-        <path d="M400 20V780M20 400H780M126 166L674 714M674 166L126 714M400 70L674 714M400 70L126 714M126 303H674M263 166V714M537 166V714"/>
-        <circle cx="400" cy="440" r="274"/>
-        <path d="M126 714A548 548 0 0 1 674 166M674 714A548 548 0 0 0 126 166"/>
-        <path d="M126 734H674M126 726V742M263 728V740M400 726V742M537 728V740M674 726V742"/>
+        <circle pathLength="1" cx="400" cy="400" r="182"/><circle pathLength="1" cx="400" cy="400" r="190"/>
+        <circle pathLength="1" cx="400" cy="400" r="330"/><circle pathLength="1" cx="400" cy="400" r="338"/>
+        <rect pathLength="1" x="126" y="166" width="548" height="548"/>
+        <path pathLength="1" d="M400 20V780M20 400H780M126 166L674 714M674 166L126 714M400 70L674 714M400 70L126 714M126 303H674M263 166V714M537 166V714"/>
+        <circle pathLength="1" cx="400" cy="440" r="274"/>
+        <path pathLength="1" d="M126 714A548 548 0 0 1 674 166M674 714A548 548 0 0 0 126 166"/>
+        <path pathLength="1" d="M126 734H674M126 726V742M263 728V740M400 726V742M537 728V740M674 726V742"/>
       </g>
     </svg>
     <img src="assets/images/profile.webp" width="640" height="640" alt="Portrait of Timmy Klamvik">
@@ -87,13 +88,13 @@
 
   <div class="intro">
     <h1 id="name">Timmy Klamvik</h1>
-    <p class="lead">Data analyst, communicator and writer in Gothenburg, Sweden.</p>
+    <p class="lead">IT, data and communication, based in Gothenburg.</p>
   </div>
 
   <div class="game">
     <button class="cryptex" id="cryptex" type="button" aria-label="Turn the cryptex to open a table you have not seen yet"></button>
     <form class="console" id="console">
-      <label for="sql">Ask in SQL, or just press Run to use the query shown</label>
+      <label for="sql">Type SQL, or just press Run</label>
       <div class="line">
         <div class="field">
           <span class="hint" id="hint" aria-hidden="true"></span>
@@ -111,6 +112,7 @@
   <div class="sheet">
     <div class="ran"><code id="ran"></code><span id="count" role="status"></span><button type="button" id="view" hidden></button></div>
     <div id="output"></div>
+    <button type="button" class="next" id="next"></button>
   </div>
 </section>
 
@@ -123,91 +125,20 @@
 <div class="cv" id="cv">
   <div class="cv-head">
     <h2>The whole CV, no SQL needed</h2>
-    <p>Everything the queries can find, in one read.</p>
   </div>
 
   <section data-table="about" id="about">
     <h3>About</h3>
     <div class="rows">
       <article data-row class="about">
-        <p class="big" data-col="summary">My passion is to communicate data to inspire positive, unbiased and accurate change. A data analyst is as much a storyteller as a numbers person.</p>
+        <p class="big" data-col="summary">I work where IT, data and people meet. Right now I support the systems that run ICA's 1,300 stores, and use SQL to find out what went wrong.</p>
         <dl>
-          <div><dt>Name</dt><dd data-col="name">Timmy Klamvik</dd></div>
-          <div><dt>Based in</dt><dd data-col="location">Gothenburg, Sweden</dd></div>
-          <div><dt>Open to</dt><dd data-col="open_to">Remote work in any time zone, and relocation</dd></div>
-          <div><dt>Background</dt><dd data-col="background">MSc in Communication and BA in English Linguistics, with courses in sociology, psychology and statistics</dd></div>
+          <div><dt>Based in</dt><dd data-col="location">Gothenburg area, Sweden</dd></div>
+          <div><dt>Looking for</dt><dd data-col="looking_for">Work in the Gothenburg area first, and open to work all over</dd></div>
+          <div><dt>Languages</dt><dd data-col="languages">Swedish (native), English (full professional proficiency)</dd></div>
+          <div><dt>Free time</dt><dd data-col="free_time">Reading, learning, and chasing the next big thing in AI development</dd></div>
         </dl>
       </article>
-    </div>
-  </section>
-
-  <section data-table="roles" id="roles">
-    <h3>What I do</h3>
-    <div class="rows two">
-      <article data-row>
-        <h4 data-col="role">Data analyst</h4>
-        <p data-col="summary">I combine statistics with a background in digital design to make effective, accurate visuals that are easy to understand.</p>
-        <ul data-col="specialties">
-          <li>Data cleaning and descriptive statistics</li>
-          <li>Multivariate regression models in Stata</li>
-          <li>R with RStudio, R Markdown and ggplot2</li>
-          <li>SQL sorting, filtering and type conversion</li>
-          <li>Dashboards in Tableau and Power BI</li>
-          <li>Presenting to audiences at every level of expertise</li>
-        </ul>
-        <a data-col="link" href="graphics/data.html">See the data portfolio</a>
-      </article>
-      <article data-row>
-        <h4 data-col="role">Communicator</h4>
-        <p data-col="summary">I help international organizations solve cultural miscommunication, find gaps in shared knowledge and produce content that works across the globe.</p>
-        <ul data-col="specialties">
-          <li>Cross-cultural frameworks (Hofstede, Trompenaars, TOPOI)</li>
-          <li>Intercultural consulting</li>
-          <li>Stakeholder and knowledge management</li>
-          <li>Digital content strategy, KPIs and SEO/SEM</li>
-          <li>Strategic communication plans</li>
-          <li>Website maintenance (HTML5, CSS3, JS)</li>
-        </ul>
-        <a data-col="link" href="assets/downloads/PraxisComm.pdf">Read a communication plan</a>
-      </article>
-      <article data-row>
-        <h4 data-col="role">Writer</h4>
-        <p data-col="summary">Writing is a passion at work and outside it. I publish fiction, and I make content for tabletop role-playing games.</p>
-        <ul data-col="specialties">
-          <li>Academic writing and APA citation</li>
-          <li>Reports and content production</li>
-          <li>Professional communication</li>
-          <li>Published fiction as T.J.J. Klamvik</li>
-        </ul>
-        <a data-col="link" href="https://www.amazon.com/stores/T.J.J.-Klamvik/author/B0BLLT3LK3">See the published fiction</a>
-      </article>
-      <article data-row>
-        <h4 data-col="role">Graphic designer</h4>
-        <p data-col="summary">I translate complex ideas into visual stories, from book covers to reports.</p>
-        <ul data-col="specialties">
-          <li>AI-assisted image making</li>
-          <li>Photobashing and editing in Photoshop</li>
-          <li>Front-end aesthetics and usability</li>
-          <li>Visual reports in Canva</li>
-          <li>Consistent brand messaging</li>
-        </ul>
-        <a data-col="link" href="graphics/graphics.html">See the visual portfolio</a>
-      </article>
-    </div>
-  </section>
-
-  <section data-table="skills" id="skills">
-    <h3>Skills</h3>
-    <div class="rows skills">
-      <article data-row><h4 data-col="skill">Word, Excel and PowerPoint</h4><p class="level"><span data-col="level">Expert</span><i data-col="score" data-type="int" data-value="4"></i></p><p data-col="note">The full Office suite, including Excel macros and commands.</p></article>
-      <article data-row><h4 data-col="skill">Photoshop, GIMP and Canva</h4><p class="level"><span data-col="level">Advanced</span><i data-col="score" data-type="int" data-value="3"></i></p><p data-col="note">Digital design tools for visuals that are easy to take in.</p></article>
-      <article data-row><h4 data-col="skill">SQL</h4><p class="level"><span data-col="level">Intermediate</span><i data-col="score" data-type="int" data-value="2"></i></p><p data-col="note">Mostly BigQuery, and transferable to other database systems.</p></article>
-      <article data-row><h4 data-col="skill">Stata</h4><p class="level"><span data-col="level">Intermediate</span><i data-col="score" data-type="int" data-value="2"></i></p><p data-col="note">Running statistical models and showing the results visually.</p></article>
-      <article data-row><h4 data-col="skill">HTML and CSS</h4><p class="level"><span data-col="level">Intermediate</span><i data-col="score" data-type="int" data-value="2"></i></p><p data-col="note">Website maintenance and intermediate-level creation.</p></article>
-      <article data-row><h4 data-col="skill">Tableau and Power BI</h4><p class="level"><span data-col="level">Beginner</span><i data-col="score" data-type="int" data-value="1"></i></p><p data-col="note">Primarily Tableau, with some Power BI.</p></article>
-      <article data-row><h4 data-col="skill">R</h4><p class="level"><span data-col="level">Beginner</span><i data-col="score" data-type="int" data-value="1"></i></p><p data-col="note">Learning to run more complex statistical models.</p></article>
-      <article data-row><h4 data-col="skill">Python</h4><p class="level"><span data-col="level">Beginner</span><i data-col="score" data-type="int" data-value="1"></i></p><p data-col="note">Basic knowledge of the language.</p></article>
-      <article data-row><h4 data-col="skill">Maya, ZBrush and Blender</h4><p class="level"><span data-col="level">Beginner</span><i data-col="score" data-type="int" data-value="1"></i></p><p data-col="note">Modelling and animation.</p></article>
     </div>
   </section>
 
@@ -215,39 +146,106 @@
     <h3>Experience</h3>
     <div class="rows time">
       <article data-row>
-        <p class="when" data-col="years">2021</p>
-        <div><h4 data-col="title">Strategic communication plan</h4><p class="org" data-col="organization">Lenzo (university assignment)</p>
-        <ul data-col="details"><li>Designed and developed a 21-page strategic communication report with a group of peers</li><li>Used social media data to justify marketing strategies for professional clients</li></ul></div>
+        <p class="when" data-col="period">Feb 2025 – now</p><data hidden data-col="started" data-value="2025-02"></data>
+        <h4 data-col="title">IT support</h4><p class="org" data-col="company">ICA Gruppen</p>
+        <p data-col="summary">First and second line support for Store Office and MinButik, ICA's store systems. Joined as a consultant through Nexer Group and became a permanent employee in November 2025.</p>
+        <ul data-col="details">
+          <li>Supporting the move of all 1,300 stores from a 1990s legacy system to MinButik, one of ICA's largest IT investments in modern times</li>
+          <li>Troubleshooting article data and sales statistics with SQL in SQL Server Management Studio</li>
+          <li>Responsible for troubleshooting and user training in a new pricing system for the 2026 VAT change</li>
+          <li>Up to 60 calls or 80 cases a day, plus group-wide incidents that affect store operations</li>
+        </ul>
       </article>
       <article data-row>
-        <p class="when" data-col="years">2021</p>
-        <div><h4 data-col="title">Digital strategy consultant</h4><p class="org" data-col="organization">Youth Capital, South Africa (university assignment)</p>
-        <ul data-col="details"><li>Designed a digital strategy for an NGO with a team of peers</li><li>Planned three objectives in line with the organization's goals, data and budget</li></ul></div>
+        <p class="when" data-col="period">Oct 2024 – Feb 2025</p><data hidden data-col="started" data-value="2024-10"></data>
+        <h4 data-col="title">IT technician</h4><p class="org" data-col="company">Volvo Group, through Akkodis and HCLTech</p>
+        <p data-col="summary">Helpdesk support for software across Volvo Group.</p>
+        <ul data-col="details">
+          <li>Built software tools that sped up web tickets and contact procedures, and shortened response times</li>
+          <li>Solved problems in SCCM, Windows and Microsoft 365</li>
+          <li>Troubleshot identity and access in Entra (Azure AD) and Intune</li>
+          <li>Supported the SaaS applications used across the group</li>
+        </ul>
       </article>
       <article data-row>
-        <p class="when" data-col="years">2020</p>
-        <div><h4 data-col="title">Insurance agent</h4><p class="org" data-col="organization">Folksam</p>
-        <ul data-col="details"><li>In charge of customer negotiation, service and support</li><li>Fast-paced environment with internal sales objectives</li><li>Completed a six-week professional certification course in three weeks</li></ul></div>
+        <p class="when" data-col="period">May 2022 – May 2024</p><data hidden data-col="started" data-value="2022-05"></data>
+        <h4 data-col="title">Communication consultant</h4><p class="org" data-col="company">Freelance in Sweden, Albania and remote</p>
+        <p data-col="summary">Helped companies and organizations reach more people and improve their communication strategies.</p>
+        <ul data-col="details">
+          <li>Worked with SCiDEV's Network of Albanian Women in STEM, and on graphic projects for the Albanian government</li>
+          <li>Analysed websites and social media with Excel, Stata, R, Python, SQL and Power BI</li>
+          <li>Built and maintained websites, with SEO, SEM and stakeholder management</li>
+        </ul>
       </article>
       <article data-row>
-        <p class="when" data-col="years">2013–2018</p>
-        <div><h4 data-col="title">Sales clerk</h4><p class="org" data-col="organization">Various businesses</p>
-        <ul data-col="details"><li>Worked and studied at the same time</li><li>Customer relations and service</li><li>Inventory management and internal marketing decisions</li></ul></div>
+        <p class="when" data-col="period">Summers 2022 and 2023</p><data hidden data-col="started" data-value="2022-05"></data>
+        <h4 data-col="title">Teacher and course coordinator</h4><p class="org" data-col="company">Chalmers University of Technology</p>
+        <p data-col="summary">Taught intercultural communication to engineering students, and was asked back for a second year.</p>
+        <ul data-col="details">
+          <li>Helped create a course for international students in Canvas</li>
+          <li>Graded weekly assignments and was the students' main contact</li>
+        </ul>
+      </article>
+      <article data-row>
+        <p class="when" data-col="period">Jan – Aug 2020</p><data hidden data-col="started" data-value="2020-01"></data>
+        <h4 data-col="title">Insurance agent</h4><p class="org" data-col="company">Folksam</p>
+        <p data-col="summary">Used data to explain insurance terms and benefits clearly, in about 100 customer calls a day.</p>
+        <ul data-col="details">
+          <li>Excelled at internal sales goals</li>
+          <li>Trained and coached new colleagues</li>
+        </ul>
       </article>
     </div>
   </section>
 
-  <section data-table="education" id="education">
-    <h3>Education</h3>
-    <div class="rows time">
-      <article data-row><p class="when" data-col="years">2020–2022</p><div><h4 data-col="degree">MSc in Communication</h4><p class="org" data-col="school">University of Gothenburg</p></div></article>
-      <article data-row><p class="when" data-col="years">2018–2019</p><div><h4 data-col="degree">Exchange year, 3.77 GPA</h4><p class="org" data-col="school">University at Albany</p></div></article>
-      <article data-row><p class="when" data-col="years">2015–2018</p><div><h4 data-col="degree">BA in English Linguistics</h4><p class="org" data-col="school">University of Gothenburg</p></div></article>
+  <section data-table="skills" id="skills">
+    <h3>Skills</h3>
+    <div class="rows skills">
+      <article data-row><h4 data-col="skill">SQL</h4><data hidden data-col="area" data-value="Data"></data></article>
+      <article data-row><h4 data-col="skill">SQL Server Management Studio</h4><data hidden data-col="area" data-value="Data"></data></article>
+      <article data-row><h4 data-col="skill">Excel</h4><data hidden data-col="area" data-value="Data"></data></article>
+      <article data-row><h4 data-col="skill">Power BI</h4><data hidden data-col="area" data-value="Data"></data></article>
+      <article data-row><h4 data-col="skill">Tableau</h4><data hidden data-col="area" data-value="Data"></data></article>
+      <article data-row><h4 data-col="skill">Python</h4><data hidden data-col="area" data-value="Data"></data></article>
+      <article data-row><h4 data-col="skill">R</h4><data hidden data-col="area" data-value="Data"></data></article>
+      <article data-row><h4 data-col="skill">Stata</h4><data hidden data-col="area" data-value="Data"></data></article>
+      <article data-row><h4 data-col="skill">First and second line support</h4><data hidden data-col="area" data-value="IT"></data></article>
+      <article data-row><h4 data-col="skill">Microsoft 365</h4><data hidden data-col="area" data-value="IT"></data></article>
+      <article data-row><h4 data-col="skill">Entra (Azure AD)</h4><data hidden data-col="area" data-value="IT"></data></article>
+      <article data-row><h4 data-col="skill">Intune</h4><data hidden data-col="area" data-value="IT"></data></article>
+      <article data-row><h4 data-col="skill">SCCM</h4><data hidden data-col="area" data-value="IT"></data></article>
+      <article data-row><h4 data-col="skill">Windows</h4><data hidden data-col="area" data-value="IT"></data></article>
+      <article data-row><h4 data-col="skill">SaaS support</h4><data hidden data-col="area" data-value="IT"></data></article>
+      <article data-row><h4 data-col="skill">User training</h4><data hidden data-col="area" data-value="IT"></data></article>
+      <article data-row><h4 data-col="skill">Teaching</h4><data hidden data-col="area" data-value="Communication"></data></article>
+      <article data-row><h4 data-col="skill">Intercultural communication</h4><data hidden data-col="area" data-value="Communication"></data></article>
+      <article data-row><h4 data-col="skill">Stakeholder management</h4><data hidden data-col="area" data-value="Communication"></data></article>
+      <article data-row><h4 data-col="skill">SEO and SEM</h4><data hidden data-col="area" data-value="Communication"></data></article>
+      <article data-row><h4 data-col="skill">CMS and web pages</h4><data hidden data-col="area" data-value="Communication"></data></article>
+      <article data-row><h4 data-col="skill">Content analysis</h4><data hidden data-col="area" data-value="Communication"></data></article>
     </div>
   </section>
 
+  <!-- To add an app, copy one <article>. An <a data-col="link"> with its address is optional. -->
   <section data-table="projects" id="projects">
-    <h3>Projects and papers</h3>
+    <h3>Projects</h3>
+    <div class="rows two">
+      <article data-row>
+        <h4 data-col="name">This website</h4>
+        <p class="org" data-col="made_with">SQLite, JavaScript, HTML and CSS</p>
+        <p data-col="summary">A CV that is also a database. Every query runs on real SQLite inside your browser.</p>
+        <a data-col="link" href="https://github.com/TimmyKlamvik/TimmyKlamvik.github.io">See the code</a>
+      </article>
+      <article data-row>
+        <h4 data-col="name">Support tools at Volvo Group</h4>
+        <p class="org" data-col="made_with">Internal software</p>
+        <p data-col="summary">Tools that speed up web tickets and contact procedures for the support team.</p>
+      </article>
+    </div>
+  </section>
+
+  <section data-table="papers" id="papers">
+    <h3>Papers and reports</h3>
     <div class="rows two">
       <article data-row>
         <h4 data-col="title">Master's thesis: vaccinated and unvaccinated persons' information behavior</h4>
@@ -288,8 +286,8 @@
     </div>
   </section>
 
-  <section data-table="portfolio" id="portfolio">
-    <h3>Portfolio</h3>
+  <section data-table="visuals" id="visuals">
+    <h3>Visual work</h3>
     <div class="rows gallery">
       <article data-row><a data-col="link" href="graphics/images/fulls/family1.png"><img loading="lazy" src="assets/images/portfolio/family1.webp" width="560" height="560" alt="Infographic comparing the importance of family in Albania, Sweden and the US"></a><h4 data-col="title">The importance of family, across countries</h4><p class="org" data-col="kind">data</p></article>
       <article data-row><a data-col="link" href="graphics/images/fulls/spotify.png"><img loading="lazy" src="assets/images/portfolio/spotify.webp" width="560" height="560" alt="Infographic of Spotify hit genres from 2000 to 2019"></a><h4 data-col="title">Spotify statistics</h4><p class="org" data-col="kind">data</p></article>
@@ -302,30 +300,29 @@
     </div>
   </section>
 
-  <section data-table="languages" id="languages">
-    <h3>Languages</h3>
-    <div class="rows two">
-      <article data-row><h4 data-col="language">Swedish</h4><p data-col="level">Native speaker</p></article>
-      <article data-row><h4 data-col="language">English</h4><p data-col="level">C2 proficiency (CEFR)</p></article>
+  <section data-table="education" id="education">
+    <h3>Education</h3>
+    <div class="rows time">
+      <article data-row><p class="when" data-col="period">2020 – 2022</p><h4 data-col="degree">MSc in Communication</h4><p class="org" data-col="school">University of Gothenburg</p><p data-col="focus">Digital communication, statistical methods, organization and management, knowledge management</p></article>
+      <article data-row><p class="when" data-col="period">2018 – 2019</p><h4 data-col="degree">Exchange year in Sociology</h4><p class="org" data-col="school">University at Albany, New York</p><p data-col="focus">Sociology, psychology, statistics and demographics</p></article>
+      <article data-row><p class="when" data-col="period">2015 – 2018</p><h4 data-col="degree">BA in English Linguistics</h4><p class="org" data-col="school">University of Gothenburg</p><p data-col="focus">Corpus linguistics, academic writing, statistics, applied regression analysis</p></article>
     </div>
   </section>
 
   <section data-table="certs" id="certs">
     <h3>Certifications</h3>
     <div class="rows two">
-      <article data-row><h4 data-col="title">Google Data Analytics</h4><p data-col="issuer">Google, on Coursera</p><p class="org" data-col="status">2022</p></article>
-      <article data-row><h4 data-col="title">Fundamentals of Digital Marketing</h4><p data-col="issuer">Google Digital Garage</p><p class="org" data-col="status">2021</p></article>
-      <article data-row><h4 data-col="title">Automating with Python</h4><p class="org" data-col="status">Unfinished</p></article>
+      <article data-row><h4 data-col="title">SQL for Data Science</h4><p class="org" data-col="issuer">Coursera</p></article>
+      <article data-row><h4 data-col="title">Google Data Analytics</h4><p class="org" data-col="issuer">Coursera</p></article>
+      <article data-row><h4 data-col="title">Fundamentals of Digital Marketing</h4><p class="org" data-col="issuer">Google Digital Garage</p></article>
     </div>
   </section>
 
   <section data-table="contact" id="contact">
     <h3>Contact</h3>
-    <div class="rows contact">
+    <div class="rows two">
       <article data-row><h4 data-col="channel">LinkedIn</h4><a data-col="address" href="https://www.linkedin.com/in/timmy-klamvik-b71102193/">timmy-klamvik</a></article>
       <article data-row><h4 data-col="channel">GitHub</h4><a data-col="address" href="https://github.com/TimmyKlamvik">TimmyKlamvik</a></article>
-      <article data-row><h4 data-col="channel">Twitter</h4><a data-col="address" href="https://twitter.com/TKlamvik">TKlamvik</a></article>
-      <article data-row><h4 data-col="channel">PDF CV</h4><a data-col="address" href="assets/downloads/TimmyKlamvikCV.pdf">Download</a></article>
     </div>
   </section>
 </div>
